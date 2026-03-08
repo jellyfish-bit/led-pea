@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Led Strip</title>
+    <link rel="stylesheet" href="style.css">
+    <link id="theme-style" rel="stylesheet" href="theme-blue.css">
+    <link rel="icon" type="image/png" href="icon-32x32.png">
+    <link rel="shortcut icon" type="image/png" href="icon-32x32.png">
+    <link rel="apple-touch-icon" type="image/png" href="icon-180x180.png" sizes="180x180">
+
+    <meta name="apple-mobile-web-app-title" content="Led Control">
+    <script src="data.js" defer></script>
+    <script src="script.js" defer></script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon-180x180.png">
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('SW Registered'))
+                    .catch(err => console.log('SW Registration failed', err));
+            });
+        }
+    </script>
+</head>
+<body>
+
+<header>
+    <div class="page-tabs glass">
+        <button id="leds-all-tab" onclick="changePage(0)"  class="page-tab-active">Led</button>
+        <button id="leds-info-tab" onclick="changePage(1)">Modules</button>
+        <button id="settings-tab" onclick="changePage(2)">Settings</button>
+    </div>
+
+</header>
+
+<main class="pages">
+    <section id="leds-all">
+        <h1>Led Control</h1>
+        <div class="modules" id="modules-all">
+            <div class="module all" id="module-main">
+                <h2>All</h2>
+                <label for="select-main">Mode:</label>
+                <select id="select-main" onchange="handleInputChange('-main', true)">
+                </select>
+
+                <div class="control-group" data-type="p">
+                    <label>Primary: <input type="color" id="primary-color-main" oninput="debouncedUpdate('-main', true)"></label>
+                </div>
+                <div class="control-group" data-type="s">
+                    <label>Secondary: <input type="color" id="secondary-color-main" oninput="debouncedUpdate('-main', true)"></label>
+                </div>
+                <div class="control-group" data-type="flags">
+                    <label>Flags: <input type="number" id="color-flags-main" oninput="debouncedUpdate('-main', true)"></label>
+                </div>
+                <div class="control-group" data-type="f">
+                    <label>Frequency: <input type="range" id="frequency-main" min="0" max="30" oninput="debouncedUpdate('-main', true)"></label>
+                </div>
+                <div class="control-group" data-type="d">
+                    <label>Duration: <input type="range" id="duration-main" min="0" max="10" oninput="debouncedUpdate('-main', true)"></label>
+                </div>
+
+                <label class="brightness-label" >Brightness:
+                    <input type="range" id="brightness-main" min="10" max="255" oninput="debouncedBrightness(this.value)">
+                </label>
+            </div>
+        </div>
+    </section>
+
+    <section id="leds-info" class="hidden">
+        <h1>Led Modules</h1>
+        <section class="modules" id="modules">
+        </section>
+    </section>
+
+    <section id="settings" class="hidden">
+        <h1>Settings</h1>
+        <section class="settings-tab">
+            <h2>Themes</h2>
+            <div class="settings-inner-tab">
+                <select id="select-theme-input">
+                    <option value="0" selected>Modern Blue</option>
+                    <option value="1">Modern Amber</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="settings-tab">
+            <h2>Connection</h2>
+            <div class="settings-inner-tab">
+                <p>Wifi Name: <span id="wifi-ssid">Not Connected</span></p>
+                <p>IP Address: <span id="wifi-ip">0.0.0.0</span></p>
+                <p>Device Name: <span id="wifi-device">-</span></p>
+                <p>Device Mac: <span id="wifi-mac">-</span></p>
+            </div>
+            <div class="settings-inner-tab">
+                <p>Change Wifi:</p>
+                <label>
+                    <input type="text" id="change-wifi-ssid" placeholder="Name">
+                </label>
+                <label>
+                    <input type="password" id="change-wifi-password" placeholder="Password">
+                </label>
+                <label>
+                    Automatically Restart
+                    <input type="checkbox" id="force-restart">
+                </label>
+                <button onclick="sendWifiUpdate()">Save & Apply</button>
+            </div>
+        </section>
+
+        
+        <section class="settings-tab">
+            <h2>Advanced</h2>
+            <div class="settings-inner-tab">
+                <label id="auto-refresh-label">
+                    Auto Refresh Data
+                    <input type="checkbox" id="auto-refresh-data">
+                </label>
+                <label id="page-refresh-rate-label">
+                    Page Refresh Rate (ms)
+                    <input type="number" id="page-refresh-rate" min="250" max="10000">
+                </label>
+            </div>
+            <div class="settings-inner-tab">
+                <label>
+                    Update Reload Delay (ms)
+                    <input type="number" id="update-reload-delay" min="50" max="5000">
+                </label>
+            </div>
+            <div class="settings-inner-tab">
+                <label for="select-connection-type-input">
+                    Connection Method
+                </label>
+                <select id="select-connection-type-input">
+                    <option value="0">None</option>
+                    <option value="1">Bluetooth</option>
+                    <option value="2">Wifi</option>
+                    <option value="3">Access Point</option>
+                    <option value="4" selected>Wifi, Fallback Access Point</option>
+                </select>
+            </div>
+        </section>
+    </section>
+</main>
+</body>
+</html>

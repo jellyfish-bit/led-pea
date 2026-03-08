@@ -1,0 +1,68 @@
+/* ===== Glass Theme Variables ===== */
+:root {
+    /* Primary Colors */
+    --accent: #60a5fa;
+    --accent-rgb: 96, 165, 250; /* For rgba transparency */
+    --accent-strong: #3b82f6;
+    --danger: #f87171;
+    --danger-rgb: 248, 113, 113;
+
+    /* Text & Muted */
+    --text: rgba(255, 255, 255, 0.85);
+    --muted: rgba(255, 255, 255, 0.55);
+
+    /* Glass & Backgrounds */
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --input-bg: rgba(255, 255, 255, 0.1);
+    --btn-bg: rgba(255, 255, 255, 0.12);
+    --divider: rgba(255, 255, 255, 0.25);
+
+    /* Body Gradient */
+    --bg-grad-1: #1e293b;
+    --bg-grad-2: #0f172a;
+    --bg-grad-3: #1e1b4b;
+
+    /* Shadows & Effects */
+    --card-shadow: rgba(0, 0, 0, 0.3);
+    --card-shadow-hover: rgba(0, 0, 0, 0.4);
+    --scrollbar-thumb: rgba(255, 255, 255, 0.2);
+
+    /* Constants */
+    --radius: 18px;
+}
+
+/* ===== Light Mode Overrides ===== */
+@media (prefers-color-scheme: light) {
+    :root {
+        /* Swap text to dark */
+        --text: rgba(15, 23, 42, 0.9);
+        --muted: rgba(15, 23, 42, 0.6);
+
+        /* Brighten the glass and borders */
+        --glass-bg: rgba(255, 255, 255, 0.4);
+        --glass-border: rgba(15, 23, 42, 0.1);
+        --input-bg: rgba(15, 23, 42, 0.05);
+        --btn-bg: rgba(15, 23, 42, 0.08);
+        --divider: rgba(15, 23, 42, 0.15);
+
+        /* Light Gradient (Slate/Zinc feel) */
+        --bg-grad-1: #f8fafc;
+        --bg-grad-2: #f1f5f9;
+        --bg-grad-3: #e2e8f0;
+
+        /* Softer Shadows */
+        --card-shadow: rgba(0, 0, 0, 0.1);
+        --card-shadow-hover: rgba(0, 0, 0, 0.15);
+        --scrollbar-thumb: rgba(0, 0, 0, 0.15);
+    }
+
+    /* Adjust specific input behavior for light mode visibility */
+    input[type="number"],
+    input[type="text"],
+    input[type="password"],
+    select,
+    button {
+        color: var(--text);
+    }
+}

@@ -1,0 +1,309 @@
+/* ===== Base ===== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--text);
+    padding: 25px;
+    position: relative;
+    background-color: var(--bg-grad-3);
+    z-index: -9;
+
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+}
+body::before {
+    background: linear-gradient(23deg, var(--bg-grad-2), var(--bg-grad-3), transparent 75%);
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 50%;
+    z-index: -10;
+
+}
+body::after {
+    background: linear-gradient(-23deg, var(--bg-grad-2), var(--bg-grad-3), transparent 75%);
+    content: "";
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 50%;
+    z-index: -10;
+}
+html, body {
+    overscroll-behavior: none;
+    scroll-behavior: smooth;
+    height: 100%;
+}
+
+
+select {
+    height: 2rem !important;
+}
+
+/* ===== Frosted Glass Utility ===== */
+.glass {
+    background: rgba(255, 255, 255, 0.1);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+}
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+}
+
+/* ===== Tabs ===== */
+.pages {
+    margin-top: 50px;
+}
+
+.page-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+
+
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.page-tabs button {
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    color: var(--text);
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.page-tabs button:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 15px rgba(var(--accent-rgb), 0.4);
+}
+
+.page-tab-active {
+    background: rgba(var(--accent-rgb), 0.25);
+    border-color: var(--accent);
+    box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.3);
+}
+
+h1 {
+    text-align: center;
+}
+
+/* ===== Modules Container ===== */
+.modules {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    padding: 10px 5px 20px;
+    scroll-behavior: smooth;
+
+    justify-content: center;
+    background: transparent;
+}
+
+.modules::-webkit-scrollbar {
+    height: 8px;
+}
+.modules::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 10px;
+}
+
+/* ===== Module Cards ===== */
+.module {
+    min-width: 260px;
+    width: min(28vw, 300px);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: 0.3s ease;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: var(--radius);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px var(--card-shadow);
+}
+
+.module:hover {
+    box-shadow: 0 15px 40px var(--card-shadow-hover);
+}
+
+.module h2 {
+    margin: 0;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.modules .all {
+    width: min(50vw, 550px);
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(1, 1fr);
+}
+.modules .all > * {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.modules .all > h2,
+.modules .all > label,
+.modules .all > select {
+    grid-row: span 1;
+    grid-column: span 2;
+}
+
+.modules .all .control-group {
+    grid-column: span 1;
+    grid-row: span 1;
+}
+
+/* ===== Inputs ===== */
+input[type="number"],
+input[type="text"],
+input[type="password"],
+select {
+    border: 1px solid var(--glass-border);
+    color: white;
+    padding: 8px;
+    border-radius: 8px;
+    margin-top: 5px;
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--input-bg);
+}
+
+.module select {
+    margin-top: 0;
+}
+
+input[type="range"] {
+    accent-color: var(--accent);
+    width: 100%;
+    margin: 15px 0;
+}
+
+/* ===== Buttons ===== */
+button {
+    border-radius: 12px;
+    padding: 10px;
+    font-weight: 600;
+    border: 1px solid var(--glass-border);
+    background: var(--btn-bg);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 15px rgba(var(--accent-rgb), 0.5);
+}
+
+/* Add button */
+.modules .add button {
+    font-size: 1.5rem;
+    background: rgba(var(--accent-rgb), 0.25);
+}
+
+/* Delete */
+.delete-btn {
+    background: rgba(var(--danger-rgb), 0.25);
+    border-color: rgba(var(--danger-rgb), 0.4);
+    margin-top: auto;
+}
+
+.delete-btn:hover {
+    box-shadow: 0 0 15px rgba(var(--danger-rgb), 0.6);
+}
+
+/* ===== Brightness ===== */
+.brightness-label {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--glass-border);
+}
+
+/* ===== Settings ===== */
+.settings-tab {
+    padding: 25px;
+    margin-bottom: 30px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px);
+    border-radius: var(--radius);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px var(--card-shadow);
+}
+
+.settings-tab h2 {
+    margin-top: 0;
+    color: var(--accent);
+}
+
+.settings-inner-tab {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 15px;
+}
+
+.settings-inner-tab p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.settings-inner-tab + .settings-inner-tab {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--divider);
+}
+
+
+
+/* ===== Hidden ===== */
+.hidden {
+    display: none;
+}
+
+/* ===== Auto Refresh Disable Effect ===== */
+#auto-refresh-label:has(#auto-refresh-data:not(:checked)) ~ #page-refresh-rate-label {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    .module {
+        min-width: 230px;
+    }
+}
